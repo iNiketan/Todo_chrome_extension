@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Command Stack Todo</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app" aria-label="Command Stack Todo">
+      <header class="topbar">
+        <div class="brand" aria-label="Command Stack">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="brand-name">Command Stack</span>
+        </div>
+
+        <div class="date-summary">
+          <strong id="todayTitle">Today</strong>
+          <span id="weekdayTitle">Daily focus</span>
+        </div>
+
+        <div class="count-tile" aria-live="polite">
+          <strong id="todayCount">0</strong>
+          <span>today incomplete</span>
+        </div>
+      </header>
+
+      <form id="taskForm" class="add-bar" autocomplete="off">
+        <label class="sr-only" for="taskTitle">Task title</label>
+        <input id="taskTitle" name="title" type="text" placeholder="Add a task..." maxlength="120" required>
+
+        <label class="date-control" for="taskDate" title="Task date">
+          <span class="calendar-icon" aria-hidden="true"></span>
+          <input id="taskDate" name="date" type="date" required>
+        </label>
+
+        <button class="add-button" type="submit" aria-label="Add task" title="Add task">
+          <span aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <section class="stack" aria-labelledby="todayHeading">
+        <div class="stack-header">
+          <h1 id="todayHeading">Today <span id="todayStackCount">0</span></h1>
+          <button id="clearCompleted" class="link-button" type="button">Clear completed</button>
+        </div>
+        <div id="todayList" class="task-list" data-stack="today" aria-label="Today tasks"></div>
+        <p id="todayEmpty" class="empty-state">Nothing scheduled for today.</p>
+      </section>
+
+      <div id="backlogDrop" class="drop-zone" data-stack="backlog" hidden>
+        <span class="drop-arrow" aria-hidden="true"></span>
+        <span>Drop here to move to Backlog</span>
+      </div>
+
+      <section class="stack stack-backlog" aria-labelledby="backlogHeading">
+        <div class="stack-header">
+          <h2 id="backlogHeading">Backlog <span id="backlogStackCount">0</span></h2>
+          <button id="viewCompleted" class="link-button muted" type="button" aria-pressed="false">View completed</button>
+        </div>
+        <div id="backlogList" class="task-list" data-stack="backlog" aria-label="Backlog tasks"></div>
+        <p id="backlogEmpty" class="empty-state">No backlog yet.</p>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <article class="task-row" draggable="true">
+        <button class="drag-handle" type="button" aria-label="Drag task" title="Drag task">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <label class="check-wrap">
+          <input class="task-check" type="checkbox">
+          <span></span>
+        </label>
+        <input class="task-title-input" type="text" maxlength="120" aria-label="Task title">
+        <span class="date-chip"></span>
+        <span class="backlog-chip">Backlog</span>
+        <button class="delete-button" type="button" aria-label="Delete task" title="Delete task"></button>
+      </article>
+    </template>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
